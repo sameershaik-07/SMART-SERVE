@@ -121,31 +121,31 @@ export const ProviderDetailsPage = () => {
         <div className="relative h-32 bg-surface-dark sm:h-40">
           <div className="sh-ruled-grid pointer-events-none absolute inset-0 opacity-[0.18]" />
           <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-coral/20 blur-[80px]" />
-          <div className="absolute bottom-4 left-5 flex items-center gap-1.5 rounded-pill border border-white/15 bg-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-white backdrop-blur-md">
+          <div className="absolute bottom-4 right-5 flex items-center gap-1.5 rounded-pill border border-white/15 bg-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-white backdrop-blur-md">
             <ShieldCheck size={11} className="text-accent-teal" /> Verified professional
           </div>
         </div>
 
         <div className="px-5 pb-6 sm:px-7">
-          <div className="-mt-10 flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-end gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex min-w-0 items-end gap-4">
               <img
                 src={activeProvider.avatar}
                 alt={activeProvider.name}
-                className="h-24 w-24 rounded-lg border-4 border-canvas object-cover shadow-[var(--shadow-soft)]"
+                className="relative z-10 -mt-12 h-24 w-24 shrink-0 rounded-lg border-4 border-canvas object-cover object-top shadow-[var(--shadow-soft)]"
               />
-              <div className="pb-1">
-                <div className="flex items-center gap-1.5">
-                  <h1 className="font-display text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.03em] text-ink">
+              <div className="min-w-0 pb-1">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <h1 className="min-w-0 break-words font-display text-[clamp(1.6rem,3.2vw,2.4rem)] leading-[1.1] tracking-[-0.03em] text-ink">
                     {activeProvider.name}
                   </h1>
-                  <BadgeCheck size={20} className="text-accent-teal" />
+                  <BadgeCheck size={20} className="shrink-0 text-accent-teal" />
                 </div>
                 <p className="mt-1.5 text-xs text-muted-foreground">{activeProvider.category}</p>
               </div>
             </div>
 
-            <Button onClick={handleMessage} icon={MessageSquare} size="sm">
+            <Button onClick={handleMessage} icon={MessageSquare} size="sm" className="shrink-0">
               Send message
             </Button>
           </div>

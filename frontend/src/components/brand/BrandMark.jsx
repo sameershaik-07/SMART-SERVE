@@ -57,7 +57,7 @@ export const BrandLockup = ({
       {showTagline && (
         <span
           className={cn(
-            "mt-1 text-[10px] font-medium uppercase tracking-[0.18em]",
+            "mt-1 whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.13em]",
             inverted ? "text-on-dark-soft" : "text-muted-foreground"
           )}
         >
