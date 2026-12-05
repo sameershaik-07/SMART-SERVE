@@ -4,7 +4,6 @@ const prisma = require("../../config/prisma");
 const { signAccessToken, signRefreshToken, verifyToken } = require("../../config/jwt");
 const ApiError = require("../../utils/errors");
 const { sendOTPEmail, sendPasswordResetEmail } = require("../../utils/email");
-const { sendPasswordResetViaCognito, isCognitoConfigured } = require("../../utils/cognito");
 
 const PASSWORD_RESET_SENT_MESSAGE = "Password reset instructions have been sent to your email.";
 
@@ -189,22 +188,9 @@ const requestForgotPassword = async (email) => {
 
     let sent = false;
 
-    if (isCognitoConfigured) {
-        try {
-            await sendPasswordResetViaCognito(email, resetToken);
-            sent = true;
-        } catch (error) {
-            console.error(
-                "[auth] Cognito password reset email failed:",
-                error.name || "Error",
-                error.message
-            );
-        }
-    }
-
-    // Resend remains a fallback only; Cognito is the primary delivery path.
-    // This also keeps local development working when Cognito is not configured.
-    if (!sent && process.env.RESEND_API_KEY) {
+    // Resend is the only delivery path for password-reset emails.
+    // Without RESEND_API_KEY (local development) the token is logged instead.
+    if (process.env.RESEND_API_KEY) {
         try {
             sent = await sendPasswordResetEmail(email, resetToken);
         } catch (error) {
@@ -214,7 +200,7 @@ const requestForgotPassword = async (email) => {
 
     if (!sent) {
         console.warn(`[auth] Password reset email was not sent for ${email}`);
-        if (!process.env.RESEND_API_KEY && !isCognitoConfigured) {
+        if (!process.env.RESEND_API_KEY) {
             console.log(`[DEV MODE] Password Reset Token for ${email}: ${resetToken}`);
         }
     }
